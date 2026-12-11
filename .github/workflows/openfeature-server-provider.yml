@@ -46,6 +46,9 @@ jobs:
         run: dotnet build
 
       - uses: launchdarkly/gh-actions/actions/verify-hello-app@verify-hello-app/v2
+        env:
+          # SSM parameter names are not filesystem paths.
+          MSYS2_ENV_CONV_EXCL: 'SSM_PARAMETER_PAIRS='
         with:
           use_server_key: true
           role_arn: ${{ vars.AWS_ROLE_ARN }}
